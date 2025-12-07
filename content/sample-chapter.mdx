@@ -1,0 +1,119 @@
+import { ChapterHeader, SectionCard, Callout, DiagramContainer, InteractiveCode, ExpandableSection } from '@/components/BookTheme';
+import { Cpu, Zap, Bot, Brain, Sparkles } from 'lucide-react';
+
+<ChapterHeader
+  chapterNumber={2}
+  title="Neural Networks for Robotics"
+  subtitle="Deep learning approaches for perception and control"
+/>
+
+# Introduction
+
+Neural networks have revolutionized robotics by enabling machines to learn from experience and adapt to new situations. This chapter explores how deep learning techniques are applied to robotic systems.
+
+# Perception Systems
+
+Modern robots use advanced perception systems to understand their environment. Computer vision, powered by convolutional neural networks (CNNs), allows robots to identify objects, navigate spaces, and interact with humans.
+
+<SectionCard title="Visual Perception Pipeline" icon={<Bot className="w-6 h-6" />}>
+  <p>The visual perception pipeline typically consists of several stages:</p>
+  <ol>
+    <li>Image acquisition from cameras</li>
+    <li>Preprocessing and normalization</li>
+    <li>Feature extraction using CNNs</li>
+    <li>Object detection and segmentation</li>
+    <li>Scene understanding</li>
+  </ol>
+</SectionCard>
+
+<Callout type="info" title="Did you know?">
+  Modern robot vision systems can process over 60 frames per second, enabling real-time decision making in dynamic environments.
+</Callout>
+
+# Learning from Demonstration
+
+<ExpandableSection title="Imitation Learning" icon={<Brain className="w-5 h-5" />}>
+  <p>Imitation learning allows robots to learn tasks by observing human demonstrations. This approach is particularly useful for complex manipulation tasks that are difficult to program manually.</p>
+
+  <InteractiveCode
+    code={`# Imitation Learning Example
+import torch
+import torch.nn as nn
+
+class ImitationNetwork(nn.Module):
+    def __init__(self, input_dim, output_dim):
+        super().__init__()
+        self.fc1 = nn.Linear(input_dim, 256)
+        self.fc2 = nn.Linear(256, 128)
+        self.fc3 = nn.Linear(128, output_dim)
+        self.relu = nn.ReLU()
+
+    def forward(self, x):
+        x = self.relu(self.fc1(x))
+        x = self.relu(self.fc2(x))
+        return torch.tanh(self.fc3(x))`}
+    language="python"
+    title="Neural Network for Imitation Learning"
+  />
+</ExpandableSection>
+
+<ExpandableSection title="Reinforcement Learning" icon={<Zap className="w-5 h-5" />}>
+  <p>Reinforcement learning enables robots to learn optimal behaviors through interaction with their environment. The agent receives rewards for desired actions and learns to maximize cumulative reward over time.</p>
+
+  <blockquote>
+    The combination of deep neural networks with reinforcement learning has led to breakthroughs in robotic manipulation, locomotion, and navigation.
+  </blockquote>
+</ExpandableSection>
+
+# Advanced Topics
+
+<SectionCard title="Multi-Modal Fusion" icon={<Cpu className="w-6 h-6" />}>
+  <p>Robots often need to integrate information from multiple sensors—vision, touch, audio, and proprioception—to make informed decisions.</p>
+
+  <DiagramContainer
+    title="Multi-Modal Sensor Fusion"
+    techLabels={["Vision", "Touch", "Audio", "Proprioception"]}
+  >
+    <div className="grid grid-cols-2 gap-4">
+      <div className="futuristic-card p-4">
+        <h4 className="text-cyan-400 font-semibold mb-2">Sensors</h4>
+        <ul className="text-sm space-y-1">
+          <li>• RGB Cameras</li>
+          <li>• Depth Sensors</li>
+          <li>• Microphones</li>
+          <li>• Force Sensors</li>
+        </ul>
+      </div>
+      <div className="futuristic-card p-4">
+        <h4 className="text-magenta-400 font-semibold mb-2">Features</h4>
+        <ul className="text-sm space-y-1">
+          <li>• Object Detection</li>
+          <li>• 3D Position</li>
+          <li>• Sound Recognition</li>
+          <li>• Force Feedback</li>
+        </ul>
+      </div>
+    </div>
+  </DiagramContainer>
+</SectionCard>
+
+<Callout type="warning" title="Challenge">
+  Sensor fusion requires careful synchronization and calibration to ensure accurate and reliable perception.
+</Callout>
+
+# Conclusion
+
+Neural networks continue to push the boundaries of what's possible in robotics. As we develop more sophisticated architectures and training methods, we move closer to creating truly intelligent robotic systems that can operate alongside humans in everyday environments.
+
+---
+
+## Key Takeaways
+
+1. **Deep learning** enables robots to learn complex behaviors from data
+2. **Multi-modal fusion** combines information from different sensors for robust perception
+3. **Reinforcement learning** allows robots to learn through trial and error
+4. **Imitation learning** provides an intuitive way to teach robots new skills
+
+## Next Steps
+
+In the next chapter, we'll explore how these neural network approaches are applied to specific robotic applications including manipulation, navigation, and human-robot interaction.
